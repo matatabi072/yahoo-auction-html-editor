@@ -1,0 +1,16 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# ローカル設定・プレビュー用
+/.claude/
+
+# 個人情報を含む可能性があるファイル（絶対に公開しない）
+template*.htm
+template*.html
+*_非公開.md
+*_private.md
+
+# 保存された出品HTML（下書き。復元用データ=個人情報を含むため公開しない）
+listing*.htm
+出品*.htm
