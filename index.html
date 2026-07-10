@@ -730,7 +730,7 @@ function renderCaution(s){
 function buildFragment(){
   const d = collect();
   const p = parseInfo(d.info);
-  const lead = fld(d.label ? (d.label + " " + p.pname).trim() : p.pname) || "商品名";
+  const lead = fld(d.title) || fld(d.label ? (d.label + " " + p.pname).trim() : p.pname) || "商品名";
 
   // 商品案内・仕様ブロック（メーカー/型番/商品名/仕様/参考をまとめて整列生成）
   const info = buildInfoBlock(d);
@@ -941,10 +941,10 @@ function restoreFromHtml(text){
     try{
       const d = JSON.parse(decodeURIComponent(m[1]));
       apply(d);
-      $("f_title").value = genTitle() || d.title || "";
+      if(!$("f_title").value.trim()) $("f_title").value = genTitle();
       renderTemplateSelect();
       refresh();
-      showNotice("ok","項目を復元し、タイトルを再生成しました。");
+      showNotice("ok","項目を復元しました。");
       return;
     }catch(e){}
   }
